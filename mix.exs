@@ -27,7 +27,7 @@ defmodule Tzdata.Mixfile do
 
   defp deps do
     [
-      {:hackney, "~> 4.4"},
+      {:hackney, "~> 4.4", optional: true},
       {:ex_doc, "~> 0.40.1", only: :docs, runtime: false}
     ]
   end

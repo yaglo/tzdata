@@ -6,11 +6,15 @@ defmodule Tzdata.HTTPClient.Hackney do
   if Code.ensure_loaded?(:hackney) do
     @impl true
     def get(url, headers, options) do
-      with {:ok, status, headers, client_ref} <- :hackney.get(url, headers, "", options),
-           {:ok, body} <- :hackney.body(client_ref) do
+      with {:ok, status, headers, response} <- :hackney.get(url, headers, "", options),
+           {:ok, body} <- get_body(response) do
         {:ok, {status, headers, body}}
       end
     end
+
+    defp get_body(body) when is_binary(body), do: {:ok, body}
+
+    defp get_body(client_ref), do: :hackney.body(client_ref)
 
     @impl true
     def head(url, headers, options) do
